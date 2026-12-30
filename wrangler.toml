@@ -1,1 +1,5 @@
-npx wrangler deploy
+name = "meowdoku"
+compatibility_date = "2026-12-30"
+
+[assets]
+directory = "./public"
