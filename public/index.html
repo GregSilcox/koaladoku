@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Koaladoku</title>
+  <meta name="theme-color" content="#2f4a44">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Koaladoku">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/koala.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Koaladoku</h1>
+      <p class="stats">Streak <strong id="streak">0</strong> · Solved <strong id="solved">0</strong></p>
+    </header>
+
+    <nav class="level-bar">
+      <button id="prev" type="button" aria-label="Previous level">‹</button>
+      <button id="level-button" type="button">Loading…</button>
+      <button id="next" type="button" aria-label="Next level">›</button>
+    </nav>
+
+    <div id="grid" class="grid" role="group" aria-label="Puzzle board"></div>
+    <p id="status" class="status" role="status"></p>
+
+    <div class="modes" role="group" aria-label="Tap mode">
+      <button id="mode-x" type="button">✕ Mark</button>
+      <button id="mode-koala" type="button"><img src="./icons/koala.svg" alt=""> Koala</button>
+    </div>
+
+    <div class="actions">
+      <button id="undo" type="button">Undo</button>
+      <button id="restart" type="button">Restart</button>
+      <label class="switch"><input id="auto-x" type="checkbox"> Auto-X</label>
+    </div>
+
+    <p class="help">One koala in every row, column and color. Koalas never touch, not even diagonally.<br>
+      Tap to mark ✕, double-tap for a koala, swipe to paint or erase.</p>
+  </main>
+
+  <dialog id="levels-dialog">
+    <h2>Levels</h2>
+    <div id="level-list"></div>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+
+  <dialog id="win-dialog">
+    <img src="./icons/koala.svg" alt="" class="win-art">
+    <h2>Solved!</h2>
+    <p id="win-text"></p>
+    <form method="dialog">
+      <button value="close">Admire board</button>
+      <button value="next" class="primary">Next level</button>
+    </form>
+  </dialog>
+</body>
+</html>
